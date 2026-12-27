@@ -1,0 +1,86 @@
+name: Nextcloud version matrix
+description: >
+  Generate the Nextcloud server and PHP test matrices for an app from its appinfo/info.xml.
+  Same inputs and outputs as icewind1991/nextcloud-version-matrix, with authenticated, retried
+  GitHub reads (see matrix.mjs).
+
+inputs:
+  filename:
+    description: The path to the appinfo.xml
+    required: false
+    default: appinfo/info.xml
+  matrix:
+    description: Other fields to include in the output matrix, json encoded
+    required: false
+    default: '{}'
+  token:
+    description: Token for reading nextcloud/server and php/php-src through the GitHub API
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  matrix:
+    description: Test matrix covering all server versions
+    value: ${{ steps.matrix.outputs.matrix }}
+  sparse-matrix:
+    description: Test matrix covering all php and server versions with minimal redundancy
+    value: ${{ steps.matrix.outputs.sparse-matrix }}
+  full-matrix:
+    description: Test matrix covering all php and server version combinations
+    value: ${{ steps.matrix.outputs.full-matrix }}
+  ocp-matrix:
+    description: Server matrix with nextcloud/ocp versions (ocp-version) in place of server-versions
+    value: ${{ steps.matrix.outputs.ocp-matrix }}
+  versions:
+    description: List of supported nextcloud versions
+    value: ${{ steps.matrix.outputs.versions }}
+  branches:
+    description: List of branches for the supported nextcloud versions
+    value: ${{ steps.matrix.outputs.branches }}
+  ocp-branches:
+    description: List of branches for the supported nextcloud/ocp versions
+    value: ${{ steps.matrix.outputs.ocp-branches }}
+  branches-max:
+    description: Maximum supported server version
+    value: ${{ steps.matrix.outputs.branches-max }}
+  branches-min:
+    description: Minimum supported server version
+    value: ${{ steps.matrix.outputs.branches-min }}
+  branches-max-list:
+    description: Maximum supported server version, as a single-item list
+    value: ${{ steps.matrix.outputs.branches-max-list }}
+  branches-min-list:
+    description: Minimum supported server version, as a single-item list
+    value: ${{ steps.matrix.outputs.branches-min-list }}
+  php-versions:
+    description: List of supported php versions
+    value: ${{ steps.matrix.outputs.php-versions }}
+  php-available:
+    description: Highest supported php version the runner's distro packages
+    value: ${{ steps.matrix.outputs.php-available }}
+  php-available-list:
+    description: php-available, as a single-item list
+    value: ${{ steps.matrix.outputs.php-available-list }}
+  php-max:
+    description: Maximum supported php version
+    value: ${{ steps.matrix.outputs.php-max }}
+  php-min:
+    description: Minimum supported php version
+    value: ${{ steps.matrix.outputs.php-min }}
+  php-max-list:
+    description: Maximum supported php version, as a single-item list
+    value: ${{ steps.matrix.outputs.php-max-list }}
+  php-min-list:
+    description: Minimum supported php version, as a single-item list
+    value: ${{ steps.matrix.outputs.php-min-list }}
+
+runs:
+  using: composite
+  steps:
+    - id: matrix
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/matrix.mjs"
+      env:
+        INPUT_FILENAME: ${{ inputs.filename }}
+        INPUT_MATRIX: ${{ inputs.matrix }}
+        GITHUB_TOKEN: ${{ inputs.token }}

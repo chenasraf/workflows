@@ -79,7 +79,7 @@ jobs:
 
       - name: Get supported server versions
         id: versions
-        uses: icewind1991/nextcloud-version-matrix@v1
+        uses: chenasraf/workflows/.github/actions/nextcloud-version-matrix@nextcloud-v9
 
       - name: Build test matrix
         id: set-matrix

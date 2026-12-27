@@ -68,7 +68,7 @@ jobs:
 
       - name: Get php version
         id: php_versions
-        uses: icewind1991/nextcloud-version-matrix@v1
+        uses: chenasraf/workflows/.github/actions/nextcloud-version-matrix@nextcloud-v9
 
       - name: Set up php
         uses: shivammathur/setup-php@v2
